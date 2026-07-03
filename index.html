@@ -1,0 +1,767 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Natural Language Processing – Knowledge Artifact Repository</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure,
+aside,
+details {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="39197d4d-3b3a-80ce-a8c3-e3a45c6f3b3a" class="page sans"><header><img class="page-cover-image" src="https://images.unsplash.com/photo-1523961131990-5ea7c61b2107?ixlib=rb-4.1.0&amp;q=85&amp;fm=jpg&amp;crop=entropy&amp;cs=srgb" style="object-position:center 50%"/><h1 class="page-title" dir="auto">Natural Language Processing – Knowledge Artifact Repository</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><hr id="c8e90782-99d6-4b7c-9cdc-af9f41eac62a" dir="auto"/><details id="eb70101a-af85-4441-be47-54a621f513f8" open="" class="toggle" dir="auto"><summary>Open Table of Contents</summary><div class="indented"><ul id="15cfb992-0522-4cb9-bc06-0c948077c9b4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Home</li></ul><ul id="36eec5a9-7409-4709-8530-41e5eb931150" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Section A — Concept Cards (all required concepts)</li></ul><ul id="fc4130d1-73a7-4081-814f-f2418b0c370b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Section B — Comparative Analysis (tables with strengths/weaknesses/use-cases)</li></ul><ul id="cf90d94a-75b1-4208-9cde-b2ccee761465" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Section C — Workflow Diagrams (Mermaid + explanations)</li></ul><ul id="ae87db5d-cf47-4e9e-84d4-9dbad21ddfc1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Section D — Real‑World Applications (application cards)</li></ul><ul id="9a29f485-b1b9-4d81-9b2a-208691c690a6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Section E — Research &amp; Industry Insights (cards + future scope)</li></ul><ul id="b73bb0ed-cd2f-4056-86eb-e633aa997981" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Section F — Sustainability (300–500 words + conclusion)</li></ul><ul id="2b7ef1db-108f-4693-959a-055fa840d3ae" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Reflection</li></ul><ul id="1ecef1b2-aee5-463d-9223-c0a71bddbeb2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">References (APA)</li></ul><ul id="8964badf-f1e7-42c5-a976-4e435639aea4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Contribution Matrix</li></ul></div></details><h2 id="85a55798-8c3f-4841-bc67-bd5381ee19a7" style="display:inline-block" dir="auto">8) Table of Contents</h2><aside class="callout" data-notion-callout="" data-notion-callout-icon="🤖" style="white-space:pre-wrap;display:flex" id="bbfdc2d0-976b-44fb-941f-9a94920d7402" dir="ltr"><div style="font-size:1.5em"><span class="icon" data-emoji="🤖"></span></div><div style="width:100%"><p id="ea24ce1d-1fa3-476a-a18a-702478ac6647" class="" dir="auto"><strong>Natural Language Processing — Knowledge Artifact Repository</strong>  </p><p id="6ddb3d44-005e-4945-9f76-2de04917b628" class="" dir="auto"><em>A premium, documentation-style repository for Week 1 NLP foundations (Preprocessing → Feature Engineering → Representations → Language Models).</em></p></div></aside><hr id="54690feb-f5fd-434b-b360-80adb2f0b6a6" dir="auto"/><h2 id="5ff7ce14-663d-4fe0-82c2-d70a3bfa089c" style="display:inline-block" dir="auto">1) Course Information</h2><table id="a326366d-a116-43ff-a1af-e3de9d81ec7d" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="b7ae01d8-d8d0-4e7f-8204-484d8a0fdd98" dir="ltr"><th id="OGg=" class="simple-table-header-color simple-table-header">Course Code</th><th id="M`[Y" class="simple-table-header-color simple-table-header"></th></tr></thead><tbody><tr id="97304b61-5562-42d7-95d2-2a244b7ec67f" dir="ltr"><td id="OGg=" class="">Course Name</td><td id="M`[Y" class=""></td></tr><tr id="5640fac2-df0e-4fa6-8321-56f8586f296e" dir="ltr"><td id="OGg=" class="">Semester</td><td id="M`[Y" class=""></td></tr><tr id="5f8b2592-316a-4fbe-b57d-0a751fe05881" dir="ltr"><td id="OGg=" class="">Academic Year</td><td id="M`[Y" class=""></td></tr></tbody></table><hr id="7ac312f8-480c-453d-b968-7b583ac2da99" dir="auto"/><h2 id="8037cb8a-950b-4454-9d6e-78ee6759fd11" style="display:inline-block" dir="auto">2) Team Members</h2><aside class="callout" data-notion-callout="" data-notion-callout-icon="🧑‍🤝‍🧑" style="white-space:pre-wrap;display:flex" id="a24d3323-5fe5-41c8-a710-f592cf387c14" dir="ltr"><div style="font-size:1.5em"><span class="icon" data-emoji="🧑‍🤝‍🧑"></span></div><div style="width:100%"><p id="03c921cf-8df8-4733-8535-c97457909e5f" class="" dir="auto"><strong>Prerana Mahajan</strong>  </p><p id="b16f9a91-316b-4939-a41c-1969373a9fc7" class="" dir="auto"><strong>Arnav Naikwadi</strong></p></div></aside><hr id="c8f20615-c016-46f9-acd7-d2f31f5c222c" dir="auto"/><h2 id="d9818fea-d321-41f8-b3f6-eb84ab6a909e" style="display:inline-block" dir="auto">3) Repository Objective</h2><p id="1ec1220c-3218-4285-a4c5-07ccd38d61d8" class="" dir="auto">Build a structured, visually polished knowledge base that explains Week 1 NLP fundamentals through <strong>concept cards, comparison tables, workflow diagrams, real-world applications, research/industry insights, sustainability</strong>, and <strong>reflection</strong>—ready for final submission.</p><hr id="ecc5ff48-5170-4fdc-8b51-100871663f6f" dir="auto"/><h2 id="0e402dba-8ed0-40bf-8cc2-4f5e2ac2d6d2" style="display:inline-block" dir="auto">4) Repository Overview</h2><p id="92088f61-2f1c-434a-99ea-efcdedb4dc0c" class="" dir="auto">This repository is organized like a modern documentation website:</p><ul id="cdefbdba-57dd-4069-abde-d8a02630d6ec" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Cards over paragraphs</strong> (concept &amp; application pages)</li></ul><ul id="6cc879e8-d8b9-460e-bdfd-70c8140950db" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Tables for comparisons</strong></li></ul><ul id="d58a0f1e-5412-4448-a275-f366540643b8" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Workflow diagrams</strong> (Mermaid + clear explanations)</li></ul><ul id="d1f543c1-d171-4006-b1d8-8663bc6be336" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Callouts, toggles, and clean spacing</strong> to avoid walls of text</li></ul><blockquote id="25ed08e6-f95a-4bbb-8983-388e340f2305" class="" dir="auto">“In NLP, great results come from great data preparation and clear evaluation—not only bigger models.”</blockquote><hr id="6ef5bdb4-925d-4943-843e-c2c1cf9f4fe5" dir="auto"/><h2 id="5b6c046f-5713-457b-8e38-77e0ae73b6d6" style="display:inline-block" dir="auto">5) Learning Outcomes</h2><ul id="f9a8bc09-eb2c-47f1-90c7-a363718532d6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Explain the <strong>text preprocessing</strong> pipeline and why each step matters.</li></ul><ul id="97ed3535-0a59-4b09-9414-1030807380b3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Build and compare <strong>feature engineering</strong> techniques (BoW, n-grams, TF, IDF, TF‑IDF).</li></ul><ul id="a116ce9f-b266-4b3a-91a7-bab201e70be7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Understand <strong>representations</strong> (one‑hot, embeddings, contextual embeddings, Transformers).</li></ul><ul id="8fc640ad-82e4-40c7-98cc-080ccf39d0de" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Interpret trade-offs in <strong>comparative analysis</strong> and pick best-fit methods.</li></ul><ul id="4a6a292e-39b6-42d0-968b-9d288781cc42" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Map concepts to <strong>real-world NLP applications</strong> and industry usage.</li></ul><ul id="0278acf9-f20e-4f19-997b-cfe5472bf052" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Describe sustainability, ethics, and responsible use in practical NLP systems.</li></ul><hr id="31f1e320-2a06-49eb-bc07-ef529adc4e92" dir="auto"/><h2 id="b30ab928-c419-4b89-8245-af7fd2dde077" style="display:inline-block" dir="auto">6) Repository Structure</h2><ol type="1" id="9e7d6d4d-7879-4b4b-99e1-ac08e189880b" class="numbered-list" start="1" dir="auto"><li>📖 <strong>Section A — Concept Cards</strong></li></ol><ol type="1" id="77352da1-a2ec-4687-be36-103a22453a81" class="numbered-list" start="2" dir="auto"><li>📊 <strong>Section B — Comparative Analysis</strong></li></ol><ol type="1" id="7a9c06c6-01d1-45ae-8bfb-2a2de72eafce" class="numbered-list" start="3" dir="auto"><li>🔄 <strong>Section C — Workflow Diagrams</strong></li></ol><ol type="1" id="4f750c2f-44db-4835-bba2-57d1eda7a0ac" class="numbered-list" start="4" dir="auto"><li>🌍 <strong>Section D — Real‑World Applications</strong></li></ol><ol type="1" id="07c2c71a-9822-4d00-9932-4934886ee153" class="numbered-list" start="5" dir="auto"><li>🔬 <strong>Section E — Research &amp; Industry Insights</strong></li></ol><ol type="1" id="badd4821-f287-4207-9f7d-bf9215aec444" class="numbered-list" start="6" dir="auto"><li>🌱 <strong>Section F — Sustainability</strong></li></ol><ol type="1" id="5227c071-5c3f-4842-9e20-77d49d01c55c" class="numbered-list" start="7" dir="auto"><li>📝 <strong>Reflection</strong></li></ol><ol type="1" id="cf3dbd08-fb2e-412a-9c7a-49a085bf5c8e" class="numbered-list" start="8" dir="auto"><li>📚 <strong>References (APA)</strong></li></ol><ol type="1" id="31b76603-9051-43c8-b6be-5730c4ed46ae" class="numbered-list" start="9" dir="auto"><li>👥 <strong>Contribution Matrix</strong></li></ol><hr id="44d01d58-89f2-48fa-b193-1f9b7355fc08" dir="auto"/><h2 id="afbfb2be-80ee-4c87-8fdb-c3f69c64723c" style="display:inline-block" dir="auto">7) Quick Navigation</h2><aside class="callout" data-notion-callout="" data-notion-callout-icon="⚙️" style="white-space:pre-wrap;display:flex" id="9835e8a8-d9b4-4625-b813-cbfbd6963224" dir="ltr"><div style="font-size:1.5em"><span class="icon" data-emoji="⚙️"></span></div><div style="width:100%"><figure id="a264f8c1-abdd-4d1f-b0ba-78f8f8a4b5bb" class="link-to-page"><a href="https://app.notion.com/p/Section-A-Concept-Cards-a264f8c1abdd4d1fb0ba78f8f8a4b5bb?pvs=21" data-notion-page-id="a264f8c1-abdd-4d1f-b0ba-78f8f8a4b5bb" data-notion-space-id="b3997d4d-3b3a-8107-832e-0003a2fe587d"><span class="icon" data-emoji="🗂️"></span>Section A – Concept Cards</a></figure><figure id="47f79704-a35f-4899-9885-9ec4de8e4034" class="link-to-page"><a href="https://app.notion.com/p/Section-B-Comparative-Analysis-47f79704a35f489998859ec4de8e4034?pvs=21" data-notion-page-id="47f79704-a35f-4899-9885-9ec4de8e4034" data-notion-space-id="b3997d4d-3b3a-8107-832e-0003a2fe587d"><span class="icon" data-emoji="📊"></span>Section B – Comparative Analysis</a></figure><figure id="500711bd-3ef4-43c7-8de0-da59c8952bd6" class="link-to-page"><a href="https://app.notion.com/p/Section-C-Workflow-Diagrams-500711bd3ef443c78de0da59c8952bd6?pvs=21" data-notion-page-id="500711bd-3ef4-43c7-8de0-da59c8952bd6" data-notion-space-id="b3997d4d-3b3a-8107-832e-0003a2fe587d"><span class="icon" data-emoji="🧭"></span>Section C – Workflow Diagrams</a></figure><figure id="d4fae2b9-18b4-4619-a49f-6bbfc407a74b" class="link-to-page"><a href="https://app.notion.com/p/Section-D-Real-World-Applications-d4fae2b918b44619a49f6bbfc407a74b?pvs=21" data-notion-page-id="d4fae2b9-18b4-4619-a49f-6bbfc407a74b" data-notion-space-id="b3997d4d-3b3a-8107-832e-0003a2fe587d"><span class="icon" data-emoji="🧩"></span>Section D – Real-World Applications</a></figure><figure id="ae946141-3ec6-40f7-a122-9172ca85fdc1" class="link-to-page"><a href="https://app.notion.com/p/Section-E-Research-Industry-Insights-ae9461413ec640f7a1229172ca85fdc1?pvs=21" data-notion-page-id="ae946141-3ec6-40f7-a122-9172ca85fdc1" data-notion-space-id="b3997d4d-3b3a-8107-832e-0003a2fe587d"><span class="icon" data-emoji="🔎"></span>Section E – Research &amp; Industry Insights</a></figure><figure id="9058b4e6-f172-4b36-922e-18b1760e8020" class="link-to-page"><a href="https://app.notion.com/p/Section-F-Sustainability-Societal-Impact-9058b4e6f1724b36922e18b1760e8020?pvs=21" data-notion-page-id="9058b4e6-f172-4b36-922e-18b1760e8020" data-notion-space-id="b3997d4d-3b3a-8107-832e-0003a2fe587d"><span class="icon" data-emoji="🌍"></span>Section F – Sustainability &amp; Societal Impact</a></figure><figure id="bd54a8c1-2111-446c-9c21-f8fced925d21" class="link-to-page"><a href="https://app.notion.com/p/Reflection-Notes-bd54a8c12111446c9c21f8fced925d21?pvs=21" data-notion-page-id="bd54a8c1-2111-446c-9c21-f8fced925d21" data-notion-space-id="b3997d4d-3b3a-8107-832e-0003a2fe587d"><span class="icon" data-emoji="📝"></span>Reflection Notes</a></figure><figure id="24d0df9a-7046-4a73-82ca-374f76e1077c" class="link-to-page"><a href="https://app.notion.com/p/References-APA-24d0df9a70464a7382ca374f76e1077c?pvs=21" data-notion-page-id="24d0df9a-7046-4a73-82ca-374f76e1077c" data-notion-space-id="b3997d4d-3b3a-8107-832e-0003a2fe587d"><span class="icon" data-emoji="📚"></span>References (APA)</a></figure><figure id="109d1745-6958-43d1-8c27-db7c0e380845" class="link-to-page"><a href="https://app.notion.com/p/Contribution-Matrix-109d1745695843d18c27db7c0e380845?pvs=21" data-notion-page-id="109d1745-6958-43d1-8c27-db7c0e380845" data-notion-space-id="b3997d4d-3b3a-8107-832e-0003a2fe587d"><span class="icon" data-emoji="🤝"></span>Contribution Matrix</a></figure></div></aside><hr id="216bf30b-2253-4a1a-b63e-328d6af4cfa5" dir="auto"/><aside class="callout" data-notion-callout="" data-notion-callout-icon="💡" style="white-space:pre-wrap;display:flex" id="c074c3c3-0af7-462d-8de0-66cb67de6270" dir="ltr"><div style="font-size:1.5em"><span class="icon" data-emoji="💡"></span></div><div style="width:100%"><p id="96a0b3d6-001e-48ae-b294-07f84a761fab" class="" dir="auto"><strong>Design note:</strong> Visual placeholders (diagrams/illustrations) are embedded inside pages to guide final screenshot/diagram insertion for submission exports.</p></div></aside></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
